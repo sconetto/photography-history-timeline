@@ -6,7 +6,8 @@
  * Wikipedia articles are checked in batches through the MediaWiki API (one request per 50 titles),
  * because fetching each page trips Wikipedia's rate limit (HTTP 429).
  * Pages behind a bot firewall (Cloudflare, AWS WAF) that refuses scripts are listed to verify by hand, not failed.
- * Links that fail are checked once more after a pause; only those that fail twice fail the run.
+ * Links that fail are checked once more after a pause; only those that fail twice fail the run. A site that cannot be
+ * reached at all, even then, is an outage there, not a broken link, and is listed to verify later.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -21,6 +22,12 @@ const PAUSE = 30_000;
 const UA = 'photography-through-time-linkcheck/1.1 (+https://github.com/sconetto/photography-history-timeline)';
 /** Sites that refuse all automated requests (403 even to a browser user agent). Listed for a manual check; never a failure. */
 const MANUAL = ['loc.gov'];
+/**
+ * Errors that mean the server could not be reached at all (the connection timed out, was refused or was dropped,
+ * or DNS failed for now). After the second try they are listed to verify later, like a site down for maintenance.
+ * A domain that no longer exists (ENOTFOUND) is not here: that link has rotted.
+ */
+const UNREACHABLE = ['UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET', 'ECONNRESET', 'ECONNREFUSED', 'EHOSTUNREACH', 'ENETUNREACH', 'ETIMEDOUT', 'EAI_AGAIN'];
 const PLACEHOLDER = /(item not available|page not found|this item is no longer available|no results found)/i;
 
 function files(dir: string): string[] {
@@ -46,7 +53,7 @@ for (const f of files(ROOT)) {
   if (wiki) add(`https://${lang}.wikipedia.org/wiki/${wiki[1]}`, f);
 }
 
-type Result = { url: string; ok: boolean; note: string; manual?: boolean };
+type Result = { url: string; ok: boolean; note: string; manual?: boolean; unreachable?: boolean };
 
 /**
  * fetch with retries on 429/503, honouring Retry-After (capped), with a timeout per attempt. A timeout or a failed
@@ -157,7 +164,12 @@ async function check(url: string): Promise<Result> {
     }
     return { url, ok: true, note };
   } catch (e) {
-    return { url, ok: false, note: (e as Error).message === 'timeout' ? 'timeout' : String((e as Error).cause ?? e) };
+    const err = e as Error & { cause?: Error & { code?: string } };
+    if (err.message === 'timeout') return { url, ok: false, note: 'timeout' };
+    // No connection to the server at all: an outage at the site, which says nothing about this link.
+    const code = err.cause?.code ?? '';
+    if (UNREACHABLE.includes(code)) return { url, ok: true, manual: true, unreachable: true, note: `site unreachable (${code}); verify later` };
+    return { url, ok: false, note: String(err.cause ?? e) };
   }
 }
 
@@ -180,11 +192,11 @@ async function checkAll(list: string[]): Promise<Result[]> {
 
 const all = [...where.keys()].sort();
 const results = await checkAll(all);
-// A site that is briefly slow, drops a connection or errors once is not a broken link: every failure is checked
-// again after a pause, and only a link that fails both times fails the run.
-const retry = results.filter((r) => !r.ok).map((r) => r.url);
+// A site that is briefly slow, drops a connection or errors once is not a broken link: every failure and every
+// unreachable site is checked again after a pause, and only a link that fails both times fails the run.
+const retry = results.filter((r) => !r.ok || r.unreachable).map((r) => r.url);
 if (retry.length) {
-  console.log(`\n${retry.length} failed; checking them again in ${PAUSE / 1000} s.\n`);
+  console.log(`\n${retry.length} failed or unreachable; checking them again in ${PAUSE / 1000} s.\n`);
   await new Promise((r) => setTimeout(r, PAUSE));
   for (const r of await checkAll(retry)) results[results.findIndex((x) => x.url === r.url)] = r;
 }
