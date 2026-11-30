@@ -111,7 +111,13 @@ async function checkWikis(list: string[]): Promise<Result[]> {
       const query = `${api}?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(batch.map((u) => wikiPage(u)!.title).join('|'))}`;
       try {
         const res = await get(query);
-        if (!res.ok) { for (const url of batch) out.push({ url, ok: false, note: `${host} API: HTTP ${res.status}` }); continue; }
+        if (!res.ok) {
+          // ETHW's API answers scripts here but refuses GitHub's runners: a firewall, not a missing article
+          const wall = await firewall(res);
+          const server = res.headers.get('server') ?? 'no server header';
+          for (const url of batch) out.push(wall ? { url, ok: true, manual: true, note: `${host} API: ${wall}; verify by hand` } : { url, ok: false, note: `${host} API: HTTP ${res.status} (${server})` });
+          continue;
+        }
         const q = (await res.json()).query as { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages: { title: string; missing?: boolean; invalid?: boolean }[] };
         const hop = (t: string, list?: { from: string; to: string }[]) => list?.find((m) => m.from === t)?.to ?? t;
         const pages = new Map(q.pages.map((p) => [p.title, p]));
