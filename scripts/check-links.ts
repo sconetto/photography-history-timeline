@@ -5,6 +5,7 @@
  * A translation's `wiki:` names an article on that language's Wikipedia (src/content/i18n/pt-br/… → pt.wikipedia.org).
  * Wikipedia articles are checked in batches through the MediaWiki API (one request per 50 titles),
  * because fetching each page trips Wikipedia's rate limit (HTTP 429).
+ * Pages behind a bot firewall (Cloudflare, AWS WAF) that refuses scripts are listed to verify by hand, not failed.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -45,10 +46,11 @@ for (const f of files(ROOT)) {
 type Result = { url: string; ok: boolean; note: string; manual?: boolean };
 
 /**
- * fetch with retries on 429/503, honouring Retry-After (capped), with a timeout per attempt. A timeout is retried
- * once, since slow shop sites (e.g. harmantechnology.com, ~12 s through its store redirects) sometimes time out.
+ * fetch with retries on 429/503, honouring Retry-After (capped), with a timeout per attempt. A timeout or a failed
+ * connection is retried once: slow shop sites (e.g. harmantechnology.com, ~12 s through its store redirects)
+ * sometimes time out, and a connection sometimes stalls (exaktacircle.org once took over 10 s to connect).
  */
-async function get(url: string, tries = 4, timeouts = 1): Promise<Response> {
+async function get(url: string, tries = 4, glitches = 1): Promise<Response> {
   for (let i = 0; ; i++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
@@ -62,11 +64,8 @@ async function get(url: string, tries = 4, timeouts = 1): Promise<Response> {
       }
       return res;
     } catch (e) {
-      if (ctrl.signal.aborted) {
-        if (timeouts-- > 0) continue;
-        throw new Error('timeout');
-      }
-      throw e;
+      if (glitches-- > 0) continue;
+      throw ctrl.signal.aborted ? new Error('timeout') : e;
     } finally {
       clearTimeout(timer);
     }
@@ -105,6 +104,24 @@ async function checkWikiHost(host: string, list: string[]): Promise<Result[]> {
   }
   return out;
 }
+/**
+ * A bot firewall in front of a site answers for it, so its refusal says nothing about the page behind it.
+ * Returns a note when the response came from such a firewall, or null when it came from the site.
+ */
+async function firewall(res: Response): Promise<string | null> {
+  const server = res.headers.get('server') ?? '';
+  if (res.headers.get('cf-mitigated') === 'challenge') return 'bot challenge (Cloudflare)';
+  // Cloudflare's "Attention Required!" page: the site's firewall rules block this client outright
+  if (res.status === 403 && /cloudflare/i.test(server)) {
+    if (/Attention Required! \| Cloudflare|you have been blocked/i.test((await res.text()).slice(0, 20_000))) return 'blocked by its firewall (Cloudflare)';
+  }
+  // AWS WAF names a challenge or captcha in a header; a 403 made by the load balancer itself (server: awselb) is a WAF block
+  const waf = res.headers.get('x-amzn-waf-action');
+  if (waf) return `bot ${waf} (AWS WAF)`;
+  if (res.status === 403 && /^awselb/i.test(server)) return 'blocked by its firewall (AWS WAF)';
+  return null;
+}
+
 async function check(url: string): Promise<Result> {
   if (!url.startsWith('https://')) return { url, ok: false, note: 'not https' };
   const bad = blocked(url);
@@ -113,10 +130,10 @@ async function check(url: string): Promise<Result> {
   if (MANUAL.some((d) => host === d || host.endsWith('.' + d))) return { url, ok: true, manual: true, note: 'blocks automated checks; verify by hand' };
   try {
     const res = await get(url);
-    // Cloudflare's bot challenge: the page is there but will not answer scripts. Verify it by hand.
-    if (res.status === 403 && res.headers.get('cf-mitigated') === 'challenge') {
-      await res.body?.cancel();
-      return { url, ok: true, manual: true, note: 'bot challenge (Cloudflare); verify by hand' };
+    const wall = await firewall(res);
+    if (wall) {
+      if (!res.bodyUsed) await res.body?.cancel();
+      return { url, ok: true, manual: true, note: `${wall}; verify by hand` };
     }
     // A whole site down for planned maintenance (still 503 after the retries) says nothing about this link.
     if (res.status === 503) {
