@@ -11,7 +11,6 @@ refs:
   - ["National Science and Media Museum: the Lumière brothers", "https://blog.scienceandmediamuseum.org.uk/the-lumiere-brothers-pioneers-of-cinema-and-colour-photography"]
   - ["National Science and Media Museum: history of the autochrome", "https://blog.scienceandmediamuseum.org.uk/Autochromes-the-dawn-of-colour-photography"]
   - ["Encyclopedia.com: the Lumière brothers", "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/lumiere-brothers"]
-  - ["Luminous-Lint: Autochromes Lumière, introduction", "https://luminous-lint.com/phoenix/virtual_exhibits/single/_THEME_Autochromes_Lumiere_01/introduction/"]
   - ["Institut Lumière: the Lumière Museum", "https://www.institut-lumiere.org/musee/discover-the-lumiere-site/the-lumiere-villa-english.html"]
 highlights:
   - id: etiquette-bleue

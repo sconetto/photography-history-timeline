@@ -10,7 +10,7 @@ refs:
   - ["Camera-wiki.org: Agfa", "https://camera-wiki.org/wiki/Agfa"]
   - ["DDR Museum (2016): ORWO, magnetic tape and film production in the GDR", "https://www.ddr-museum.de/en/blog/2016/original-wolfen-magnetic-tape-and-film-production-in-the-gdr"]
   - ["Photography Blog (2005): AgfaPhoto declares insolvency", "https://www.photographyblog.com/news/agfaphoto_declares_insolvency"]
-  - ["Mike Eckman (2020): the Agfa Optima and the auto-exposure class of 1959", "https://mikeeckman.com/?p=4117"]
+  - ["Camera-wiki.org: Agfa Optima", "https://camera-wiki.org/wiki/Optima"]
 logo:
   src: ../../assets/img/makers/agfa-logo.svg
   alt: "The Agfa logo: the word AGFA in black capitals beside a red rhombus with Agfa written in white"
@@ -96,7 +96,7 @@ IG Farben was deeply involved with the Nazi regime. It used slave labour during 
 
 The war split Agfa, like Zeiss. Wolfen was in the Soviet zone, so in the West film production restarted at Bayer's site in Leverkusen in 1945, and Agfa became a Bayer subsidiary. Wolfen kept making film under the Agfa name until a long dispute with West Germany ended in 1964: from then on its products were sold as ORWO, for "Original Wolfen".
 
-In the West, Agfa became a big maker of cameras for ordinary people. The Silette of 1954 was an affordable 35 mm camera, the Isolette folding cameras were popular for medium format, and the Automatic 66 of 1956 already set its own exposure. The Optima of 1959 went further: it was one of a handful of cameras that year that set both shutter speed and aperture by themselves, so the user only had to aim and press. From 1968 many Agfa cameras had a red "sensor" shutter button, and in the 1970s its Agfamatic pocket cameras for 110 film sold widely in Germany.
+In the West, Agfa became a big maker of cameras for ordinary people. The Silette of 1954 was an affordable 35 mm camera, the Isolette folding cameras were popular for medium format, and the Automatic 66 of 1956 already set its own exposure. The Optima of 1959 went further: it was one of the first cameras to set both shutter speed and aperture by itself, so the user only had to aim and press. From 1968 many Agfa cameras had a red "sensor" shutter button, and in the 1970s its Agfamatic pocket cameras for 110 film sold widely in Germany.
 
 In 1964 Agfa merged with Gevaert, a Belgian maker of photographic paper and film. The photographer Lieven Gevaert had begun making photographic paper in Antwerp in 1890. Agfa-Gevaert was Europe's largest photographic company, half owned by Bayer.
 

@@ -6,7 +6,7 @@ ended: 1969
 fate: "Camera making in Ann Arbor wound down in the late 1960s; the brand name was later sold on."
 wiki: Argus_(camera_company)
 refs:
-  - ["Argus Museum, Ann Arbor: history of Argus", "https://argusmuseum.org/history-of-argus"]
+  - ["Argus Museum, Ann Arbor: history of Argus", "https://www.argusmuseum.org/history-of-argus"]
   - ["Digital Camera World: the American-made camera known as The Brick", "https://www.digitalcameraworld.com/cameras/film-cameras/this-american-made-camera-was-known-as-the-brick-but-still-some-two-million-photographers-bought-one"]
   - ["Camera-wiki.org: Argus", "https://camera-wiki.org/wiki/Argus"]
   - ["Camera-wiki.org: Argus C3", "https://camera-wiki.org/wiki/Argus_C3"]
