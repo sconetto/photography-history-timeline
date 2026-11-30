@@ -6,6 +6,7 @@
  * Wikipedia articles are checked in batches through the MediaWiki API (one request per 50 titles),
  * because fetching each page trips Wikipedia's rate limit (HTTP 429).
  * Pages behind a bot firewall (Cloudflare, AWS WAF) that refuses scripts are listed to verify by hand, not failed.
+ * Links that fail are checked once more after a pause; only those that fail twice fail the run.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,8 @@ import { blocked } from '../src/lib/blocklist.ts';
 const ROOT = path.resolve(import.meta.dirname, '..', 'src', 'content');
 const CONCURRENCY = 8;
 const TIMEOUT = 30_000;
+/** Wait before checking the failed links a second time. */
+const PAUSE = 30_000;
 // Wikipedia asks automated clients for a descriptive user agent with a way to reach the operator.
 const UA = 'photography-through-time-linkcheck/1.1 (+https://github.com/sconetto/photography-history-timeline)';
 /** Sites that refuse all automated requests (403 even to a browser user agent). Listed for a manual check; never a failure. */
@@ -158,21 +161,33 @@ async function check(url: string): Promise<Result> {
   }
 }
 
-const all = [...where.keys()].sort();
-const urls = all.filter((u) => !WIKI.test(u));
-const results: Result[] = [];
-for (const r of await checkWikipedia(all.filter((u) => WIKI.test(u)))) {
-  results.push(r);
-  console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.url}  ${r.note}`);
+const print = (r: Result) => console.log(`${r.manual ? 'HAND' : r.ok ? 'ok  ' : 'FAIL'} ${r.url}  ${r.note}`);
+/** Check a list of links (Wikipedia through its API, the rest CONCURRENCY at a time), printing each result. */
+async function checkAll(list: string[]): Promise<Result[]> {
+  const out = await checkWikipedia(list.filter((u) => WIKI.test(u)));
+  out.forEach(print);
+  const rest = list.filter((u) => !WIKI.test(u));
+  let next = 0;
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (next < rest.length) {
+      const r = await check(rest[next++]);
+      out.push(r);
+      print(r);
+    }
+  }));
+  return out;
 }
-let next = 0;
-await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-  while (next < urls.length) {
-    const r = await check(urls[next++]);
-    results.push(r);
-    console.log(`${r.manual ? 'HAND' : r.ok ? 'ok  ' : 'FAIL'} ${r.url}  ${r.note}`);
-  }
-}));
+
+const all = [...where.keys()].sort();
+const results = await checkAll(all);
+// A site that is briefly slow, drops a connection or errors once is not a broken link: every failure is checked
+// again after a pause, and only a link that fails both times fails the run.
+const retry = results.filter((r) => !r.ok).map((r) => r.url);
+if (retry.length) {
+  console.log(`\n${retry.length} failed; checking them again in ${PAUSE / 1000} s.\n`);
+  await new Promise((r) => setTimeout(r, PAUSE));
+  for (const r of await checkAll(retry)) results[results.findIndex((x) => x.url === r.url)] = r;
+}
 
 const failed = results.filter((r) => !r.ok);
 const manual = results.filter((r) => r.manual);
