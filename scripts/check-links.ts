@@ -3,8 +3,8 @@
  * Wikipedia article names in `wiki:` fields are checked too. Archive.org and Gutenberg pages
  * print their <title> so a human can confirm they are the right item, not a placeholder.
  * A translation's `wiki:` names an article on that language's Wikipedia (src/content/i18n/pt-br/… → pt.wikipedia.org).
- * Wikipedia articles are checked in batches through the MediaWiki API (one request per 50 titles),
- * because fetching each page trips Wikipedia's rate limit (HTTP 429).
+ * Wiki articles (Wikipedia, camera-wiki.org, ETHW) are checked in batches through their MediaWiki API (one request
+ * per 50 titles): fetching each page trips Wikipedia's rate limit, and the other two challenge scripts on their pages.
  * Pages behind a bot firewall (Cloudflare, AWS WAF) that refuses scripts are listed to verify by hand, not failed.
  * Links that fail are checked once more after a pause; only those that fail twice fail the run. A site that cannot be
  * reached at all, even then, is an outage there, not a broken link, and is listed to verify later.
@@ -82,38 +82,53 @@ async function get(url: string, tries = 4, glitches = 1): Promise<Response> {
   }
 }
 
-const WIKI = /^https:\/\/([a-z]+)\.wikipedia\.org\/wiki\/(.+)$/;
-/** Check Wikipedia articles 50 at a time per language. Redirects and normalised titles count as found. */
-async function checkWikipedia(all: string[]): Promise<Result[]> {
-  const out: Result[] = [];
-  const hosts = [...new Set(all.map((u) => WIKI.exec(u)![1]))];
-  for (const host of hosts) out.push(...(await checkWikiHost(host, all.filter((u) => WIKI.exec(u)![1] === host))));
-  return out;
+/**
+ * Wikis checked through their MediaWiki API instead of fetching each page: Wikipedia rate-limits page fetches (HTTP 429),
+ * and camera-wiki.org and ETHW put their pages behind Cloudflare's bot challenge, though their APIs answer scripts.
+ */
+const WIKIS: { page: RegExp; api: (m: RegExpExecArray) => string }[] = [
+  { page: /^https:\/\/([a-z]+)\.wikipedia\.org\/wiki\/(.+)$/, api: (m) => `https://${m[1]}.wikipedia.org/w/api.php` },
+  { page: /^https:\/\/(camera-wiki\.org)\/wiki\/(.+)$/, api: () => 'https://camera-wiki.org/api.php' },
+  { page: /^https:\/\/(ethw\.org)\/([^/?#]+)$/, api: () => 'https://ethw.org/w/api.php' },
+];
+/** The API to ask and the article title, for a wiki page; null for any other link. */
+function wikiPage(url: string): { api: string; title: string } | null {
+  for (const w of WIKIS) {
+    const m = w.page.exec(url);
+    if (m) return { api: w.api(m), title: decodeURIComponent(m[2].split('#')[0]).replace(/_/g, ' ') };
+  }
+  return null;
 }
-async function checkWikiHost(host: string, list: string[]): Promise<Result[]> {
+/** Check wiki articles 50 at a time per wiki. Redirects and normalised titles count as found. */
+async function checkWikis(list: string[]): Promise<Result[]> {
   const out: Result[] = [];
-  const title = (u: string) => decodeURIComponent(WIKI.exec(u)![2].split('#')[0]).replace(/_/g, ' ');
-  for (let i = 0; i < list.length; i += 50) {
-    const batch = list.slice(i, i + 50);
-    const api = `https://${host}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(batch.map(title).join('|'))}`;
-    try {
-      const res = await get(api);
-      if (!res.ok) { for (const url of batch) out.push({ url, ok: false, note: `Wikipedia API HTTP ${res.status}` }); continue; }
-      const q = (await res.json()).query as { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages: { title: string; missing?: boolean; invalid?: boolean }[] };
-      const hop = (t: string, list?: { from: string; to: string }[]) => list?.find((m) => m.from === t)?.to ?? t;
-      const pages = new Map(q.pages.map((p) => [p.title, p]));
-      for (const url of batch) {
-        const t0 = title(url);
-        const t = hop(hop(t0, q.normalized), q.redirects);
-        const p = pages.get(t);
-        out.push(!p || p.missing || p.invalid ? { url, ok: false, note: 'no such Wikipedia article' } : { url, ok: true, note: t === t0 ? 'article exists' : `article exists (→ ${t})` });
+  const apis = [...new Set(list.map((u) => wikiPage(u)!.api))];
+  for (const api of apis) {
+    const mine = list.filter((u) => wikiPage(u)!.api === api);
+    const host = new URL(api).hostname;
+    for (let i = 0; i < mine.length; i += 50) {
+      const batch = mine.slice(i, i + 50);
+      const query = `${api}?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(batch.map((u) => wikiPage(u)!.title).join('|'))}`;
+      try {
+        const res = await get(query);
+        if (!res.ok) { for (const url of batch) out.push({ url, ok: false, note: `${host} API: HTTP ${res.status}` }); continue; }
+        const q = (await res.json()).query as { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages: { title: string; missing?: boolean; invalid?: boolean }[] };
+        const hop = (t: string, list?: { from: string; to: string }[]) => list?.find((m) => m.from === t)?.to ?? t;
+        const pages = new Map(q.pages.map((p) => [p.title, p]));
+        for (const url of batch) {
+          const t0 = wikiPage(url)!.title;
+          const t = hop(hop(t0, q.normalized), q.redirects);
+          const p = pages.get(t);
+          out.push(!p || p.missing || p.invalid ? { url, ok: false, note: `no such article on ${host}` } : { url, ok: true, note: t === t0 ? 'article exists' : `article exists (→ ${t})` });
+        }
+      } catch (e) {
+        for (const url of batch) out.push({ url, ok: false, note: `${host} API: ${(e as Error).message}` });
       }
-    } catch (e) {
-      for (const url of batch) out.push({ url, ok: false, note: `Wikipedia API: ${(e as Error).message}` });
     }
   }
   return out;
 }
+
 /**
  * A bot firewall in front of a site answers for it, so its refusal says nothing about the page behind it.
  * Returns a note when the response came from such a firewall, or null when it came from the site.
@@ -130,6 +145,17 @@ async function firewall(res: Response): Promise<string | null> {
   if (waf) return `bot ${waf} (AWS WAF)`;
   if (res.status === 403 && /^awselb/i.test(server)) return 'blocked by its firewall (AWS WAF)';
   return null;
+}
+
+/**
+ * Whether `to` is a page above `from` on the same site: its home page or a section that contains it. Many sites send a
+ * page that has gone there instead of answering 404 (Imaging Resource sends a missing article to /news/).
+ */
+function above(to: URL, from: URL): boolean {
+  const site = (u: URL) => u.hostname.replace(/^www\./, '');
+  const parts = (u: URL) => u.pathname.replace(/\/index\.(html?|php)$/, '').split('/').filter(Boolean);
+  const [a, b] = [parts(to), parts(from)];
+  return site(to) === site(from) && a.length < b.length && a.every((s, i) => s === b[i]);
 }
 
 async function check(url: string): Promise<Result> {
@@ -153,6 +179,10 @@ async function check(url: string): Promise<Result> {
       }
     }
     if (!res.ok) return { url, ok: false, note: `HTTP ${res.status}` };
+    if (res.redirected && above(new URL(res.url), new URL(url))) {
+      await res.body?.cancel();
+      return { url, ok: false, note: `redirects to ${res.url}, a page above it: the page has probably gone` };
+    }
     let note = `${res.status}`;
     if (/archive\.org|gutenberg\.org/.test(url) && (res.headers.get('content-type') ?? '').includes('html')) {
       const html = await res.text();
@@ -174,11 +204,11 @@ async function check(url: string): Promise<Result> {
 }
 
 const print = (r: Result) => console.log(`${r.manual ? 'HAND' : r.ok ? 'ok  ' : 'FAIL'} ${r.url}  ${r.note}`);
-/** Check a list of links (Wikipedia through its API, the rest CONCURRENCY at a time), printing each result. */
+/** Check a list of links (wikis through their API, the rest CONCURRENCY at a time), printing each result. */
 async function checkAll(list: string[]): Promise<Result[]> {
-  const out = await checkWikipedia(list.filter((u) => WIKI.test(u)));
+  const out = await checkWikis(list.filter((u) => wikiPage(u)));
   out.forEach(print);
-  const rest = list.filter((u) => !WIKI.test(u));
+  const rest = list.filter((u) => !wikiPage(u));
   let next = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (next < rest.length) {
@@ -205,5 +235,7 @@ const failed = results.filter((r) => !r.ok);
 const manual = results.filter((r) => r.manual);
 console.log(`\n${all.length} links, ${failed.length} failed, ${manual.length} to verify by hand.`);
 for (const r of manual) console.log(`  check by hand: ${r.url}`);
+// On GitHub, show them on the run page too, so a green run does not hide them.
+if (process.env.GITHUB_ACTIONS) for (const r of manual) console.log(`::warning title=Verify this link by hand::${r.url} (${r.note})`);
 for (const r of failed) console.log(`  ${r.url} — ${r.note}\n    in ${[...where.get(r.url)!].join(', ')}`);
 process.exit(failed.length ? 1 : 0);

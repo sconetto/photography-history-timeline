@@ -68,7 +68,10 @@ The site is static and hosted on GitHub Pages at the custom domain `ptt.sconetto
 - **`.github/workflows/deploy.yml`** runs on every push to `main`: type check, unit tests, the
   translation check (`pnpm i18n:status`) and build, then publishes `dist/` to Pages. Pull requests run the same checks without deploying.
 - **`.github/workflows/links.yml`** runs `pnpm links` every Monday, and on demand, so dead source
-  links show up as a failed run.
+  links show up as a failed run. A link fails only if it fails twice, 30 s apart; wikis are checked
+  through their API. Links the checker cannot verify (a site behind a bot firewall, or one that is
+  down) are listed as warnings on the run page instead. Prefer sources a script can load: a new link
+  that only shows up there is worth replacing.
 
 The domain is a DNS `CNAME` record from `ptt` to `sconetto.github.io`, set in the repository's Pages
 settings (source: GitHub Actions) with HTTPS enforced. `public/CNAME` records the domain too.
