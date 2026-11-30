@@ -10,8 +10,8 @@ refs:
   - ["Photography Blog (2003): Phase One announces C1 product group", "https://www.photographyblog.com/news/phase_one_announces_c1_product_group"]
   - ["Photography Blog (2009): Phase One buys into Mamiya", "https://www.photographyblog.com/news/phase_one_buys_into_mamiya"]
   - ["Photography Blog (2015): Phase One acquires Mamiya Digital Imaging", "https://www.photographyblog.com/news/phase_one_acquires_mamiya_digital_imaging"]
-  - ["Imaging Resource (2018): Phase One announces IQ4 camera system", "https://imaging-resource.com/news/2018/08/28/phase-one-announces-iq4-camera-system"]
-  - ["Imaging Resource (2012): Mamiya and Leaf brands combined", "https://imaging-resource.com/news/2012/01/24/mamiya-leaf-brands-combined"]
+  - ["Imaging Resource (2018): Phase One announces IQ4 camera system", "https://www.imaging-resource.com/news/phase-one-announces-iq4-camera-system/"]
+  - ["Imaging Resource (2012): Mamiya and Leaf brands combined", "https://www.imaging-resource.com/news/mamiya-leaf-brands-combined/"]
   - ["Camera-wiki: Phase One", "https://camera-wiki.org/wiki/Phase_One"]
   - ["Axcel: Phase One", "https://axcel.dk/company/phase-one/"]
 highlights:

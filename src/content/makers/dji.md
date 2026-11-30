@@ -7,7 +7,7 @@ wiki: DJI
 refs:
   - ["DJI: about the company", "https://www.dji.com/company"]
   - ["IEEE Spectrum: the Consumer Electronics Hall of Fame, DJI Phantom", "https://spectrum.ieee.org/the-consumer-electronics-hall-of-fame-dji-phantom-drone"]
-  - ["Imaging Resource (2015): DJI unveils the Osmo", "https://www.imaging-resource.com/news/2015/10/08/dji-unveils-osmo-the-worlds-first-fully-integrated-stabilized-handheld-4k-c"]
+  - ["Imaging Resource (2015): DJI unveils the Osmo", "https://www.imaging-resource.com/news/dji-unveils-osmo-the-worlds-first-fully-integrated-stabilized-handheld-4k-c/"]
   - ["Photography Blog (2016): DJI Mavic Pro", "https://www.photographyblog.com/news/dji_mavic_pro"]
   - ["Australian Photography (2018): DJI unveils the Mavic 2 Pro and Mavic 2 Zoom", "https://www.australianphotography.com/gear/dji-unveils-the-mavic-2-pro-and-mavic-2-zoom-drones"]
   - ["Engadget (2025): US bans new foreign-made drones and components", "https://www.engadget.com/big-tech/us-bans-new-foreign-made-drones-and-components-053201854.html"]
