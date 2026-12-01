@@ -190,7 +190,7 @@ const ptBr = {
   'entry.impact': 'Impacto: {x}',
   'entry.how.began': 'Como começou',
   'entry.how.works': 'Como funciona',
-  'entry.how.mattered': 'Por que importou',
+  'entry.how.mattered': 'Por que foi importante',
   'entry.how.limits': 'Limites e o que veio depois',
   'entry.today': 'Hoje',
   'entry.sources': 'Fontes',
