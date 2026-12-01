@@ -1,129 +1,129 @@
 aperture:
   term: abertura
-  def: "A abertura que deixa a luz passar por uma objetiva. O tamanho dela, em relação à distância focal, define quanta luz chega ao filme ou ao sensor e quão funda é a zona de foco nítido."
+  def: "O buraco por onde a luz passa dentro de uma lente. O tamanho dele, em relação à distância focal, define quanta luz chega ao filme ou ao sensor e qual a profundidade da faixa de foco nítido."
 f-number:
   term: número f
   def: "A distância focal dividida pelo diâmetro da abertura (N = f/D). Cada ponto inteiro (f/2, f/2,8, f/4…) multiplica N por cerca de 1,41 e corta a luz pela metade."
 crop-factor:
   term: fator de corte
-  def: "Quanto a diagonal de um formato é menor que a do full frame de 35mm (43,3 mm). Multiplique a distância focal por ele para achar a objetiva full frame com o mesmo campo de visão."
+  def: "Quantas vezes a diagonal de um formato é menor que a do full frame 35mm (43,3 mm). Multiplique a distância focal por ele para achar a lente full frame com o mesmo campo de visão."
 latent-image:
   term: imagem latente
-  def: "A mudança invisível que a luz provoca nos cristais de haleto de prata. A revelação a amplifica, milhões de vezes, em prata metálica visível."
+  def: "A mudança invisível que a luz faz nos cristais de haleto de prata. A revelação amplifica essa mudança milhões de vezes e a transforma em prata metálica visível."
 fixer:
   term: fixador
-  def: "Um produto químico, em geral o tiossulfato de sódio (o 'hipo'), que dissolve os sais de prata que a luz não atingiu, para que a imagem não escureça mais à luz do dia."
+  def: "Um produto químico, em geral o tiossulfato de sódio (o \"hipo\"), que dissolve os sais de prata que a luz não atingiu. Assim, a imagem para de escurecer quando vê a luz do dia."
 emulsion:
   term: emulsão
-  def: "A camada sensível à luz de filmes, chapas e papéis: cristais de haleto de prata presos num aglutinante, a gelatina desde os anos 1870."
+  def: "A camada sensível à luz de filmes, chapas e papéis: cristais de haleto de prata presos numa substância que os segura, a gelatina desde os anos 1870."
 negative:
   term: negativo
-  def: "Uma imagem de tons invertidos (as áreas claras ficam escuras) da qual se pode tirar qualquer número de cópias positivas. A palavra foi criada por John Herschel em 1839."
+  def: "Uma imagem com os tons invertidos (o claro sai escuro), a partir da qual dá para fazer quantas cópias positivas você quiser. A palavra foi criada por John Herschel em 1839."
 cfa:
   term: matriz de filtros de cor
-  def: "O mosaico de minúsculos filtros vermelhos, verdes e azuis sobre os pixels de um sensor digital; a maioria das câmeras usa o padrão de Bryce Bayer. Depois, um software reconstrói a cor completa em cada pixel (demosaicização)."
+  def: "O mosaico de filtrinhos vermelhos, verdes e azuis sobre os pixels de um sensor digital; a maioria das câmeras usa o padrão de Bryce Bayer. Depois, um software reconstrói a cor completa em cada pixel (o demosaicing)."
 rangefinder:
   term: câmera telemétrica
-  def: "Uma câmera que foca alinhando duas vistas do assunto numa pequena janela, separada da objetiva. A Leica M e a Contax são exemplos clássicos."
+  def: "Uma câmera que foca alinhando duas imagens do assunto numa janelinha, separada da lente. A Leica M e a Contax são exemplos clássicos."
 slr:
   term: SLR
-  def: "Reflex monobjetiva (single-lens reflex): um espelho atrás da objetiva manda a imagem para o visor e sai do caminho na hora da foto, então você vê exatamente o que a objetiva vê."
+  def: "Reflex monobjetiva (single-lens reflex): um espelho atrás da lente manda a imagem para o visor e sai do caminho na hora da foto. Assim, você vê exatamente o que a lente vê."
 mirrorless:
   term: mirrorless
-  def: "Uma câmera digital de objetivas intercambiáveis sem espelho reflex: o sensor alimenta diretamente um visor eletrônico ou a tela."
+  def: "Uma câmera digital de lentes intercambiáveis sem espelho reflex: o sensor manda a imagem direto para um visor eletrônico ou para a tela."
 full-frame:
   term: full frame
-  def: "Um sensor do tamanho de um quadro de filme 35mm, 36 × 24 mm. O nome vem da era digital, quando a maioria dos sensores era menor."
+  def: "Um sensor do tamanho de um quadro de filme 35mm, 36 × 24 mm. O nome é da era digital, quando a maioria dos sensores era menor."
 pixel:
   term: pixel
-  def: "Um elemento de imagem: no sensor, um único fotossítio que coleta luz; no arquivo, uma amostra de cor e brilho."
+  def: "Um elemento de imagem: no sensor, um único ponto que capta luz (o fotossítio); no arquivo, uma amostra de cor e brilho."
 exposure:
   term: exposição
   def: "O total de luz que chega ao filme ou ao sensor, definido pela abertura, pelo tempo do obturador e pela própria luz."
 shutter-speed:
   term: velocidade do obturador
-  def: "Por quanto tempo o obturador deixa a luz chegar ao filme ou ao sensor, como 1/125 de segundo. Cortar esse tempo pela metade corta a luz pela metade e congela movimentos mais rápidos."
+  def: "Por quanto tempo o obturador deixa a luz chegar ao filme ou ao sensor, por exemplo 1/125 de segundo. Cortar esse tempo pela metade corta a luz pela metade e congela movimentos mais rápidos."
 focal-plane-shutter:
   term: obturador de plano focal
-  def: "Um obturador de duas cortinas logo à frente do filme ou do sensor. A fresta entre elas percorre o quadro, então as objetivas não precisam de obturador próprio."
+  def: "Um obturador de duas cortinas, logo na frente do filme ou do sensor. A fresta entre elas passa pelo quadro, por isso as lentes não precisam de obturador próprio."
 leaf-shutter:
   term: obturador central
-  def: "Um obturador de lâminas finas dentro da objetiva, que se abrem a partir do centro e voltam a fechar. É silencioso e sincroniza com o flash em qualquer velocidade."
+  def: "Um obturador de lâminas finas dentro da lente, que se abrem a partir do centro e voltam a fechar. É silencioso e funciona com flash em qualquer velocidade."
 iso:
   term: ISO
-  def: "A escala padrão de sensibilidade de filmes e sensores. Dobrar o número ISO significa precisar de metade da luz para a mesma exposição."
+  def: "A escala padrão de sensibilidade de filmes e sensores. Dobrar o número ISO quer dizer que a mesma exposição precisa de metade da luz."
 stop:
   term: ponto
-  def: "Dobrar ou cortar pela metade a luz. Abrir o diafragma um ponto, baixar a velocidade um ponto ou dobrar o ISO dão, todos, um ponto a mais de exposição."
+  def: "Dobrar ou cortar pela metade a luz. Abrir a abertura um ponto, deixar o obturador um ponto mais lento ou dobrar o ISO dão, todos, um ponto a mais de exposição."
 ev:
   term: valor de exposição (EV)
-  def: "Um único número para todos os pares de abertura e velocidade que dão a mesma exposição. EV 15 é mais ou menos a luz de um dia de sol com ISO 100; cada passo é um ponto."
+  def: "Um número só para todos os pares de abertura e velocidade que dão a mesma exposição. EV 15 é mais ou menos a luz de um dia de sol com ISO 100; cada passo é um ponto."
 depth-of-field:
   term: profundidade de campo
-  def: "A faixa de distâncias que parecem nítidas numa fotografia. Ela aumenta com uma abertura menor, uma objetiva mais curta, um formato menor ou um assunto mais distante."
+  def: "A faixa de distâncias que parecem nítidas numa foto. Ela aumenta com uma abertura menor, uma lente mais curta, um formato menor ou um assunto mais distante."
 focal-length:
   term: distância focal
-  def: "A distância da objetiva até a imagem que ela forma de algo muito distante, em milímetros. Distâncias focais maiores ampliam mais e veem um ângulo mais estreito."
+  def: "A distância entre a lente e a imagem que ela forma de algo muito distante, em milímetros. Distâncias focais maiores ampliam mais e veem um ângulo mais fechado."
 angle-of-view:
   term: ângulo de visão
-  def: "O quanto de uma cena uma objetiva abrange num certo formato. Depende tanto da distância focal quanto do tamanho do filme ou do sensor."
+  def: "Quanto de uma cena uma lente abrange num certo formato. Depende tanto da distância focal quanto do tamanho do filme ou do sensor."
 dynamic-range:
   term: faixa dinâmica
-  def: "O intervalo entre os tons mais escuros e os mais claros que um filme ou sensor consegue registrar com detalhe, em geral medido em pontos."
+  def: "A distância entre os tons mais escuros e os mais claros que um filme ou sensor consegue registrar com detalhe, em geral medida em pontos."
 grain:
   term: grão
-  def: "Os aglomerados visíveis de prata ou de corante numa imagem de filme. Filmes mais rápidos têm cristais maiores, então mostram mais grão."
+  def: "Os aglomerados visíveis de prata ou de corante numa imagem de filme. Filmes mais rápidos têm cristais maiores, por isso mostram mais grão."
 developer:
   term: revelador
-  def: "Um banho químico que transforma a imagem latente em prata metálica visível, reduzindo os cristais de haleto de prata expostos."
+  def: "Um banho químico que transforma a imagem latente em prata metálica visível, reduzindo os cristais de haleto de prata que receberam luz."
 orthochromatic:
   term: ortocromático
-  def: "Sensível à luz azul e verde, mas não à vermelha. As primeiras chapas e muitos filmes eram ortocromáticos, por isso lábios vermelhos e céus saíam errados."
+  def: "Sensível à luz azul e verde, mas não à vermelha. As primeiras chapas e muitos filmes eram ortocromáticos, por isso lábios vermelhos e céus saíam com o tom errado."
 panchromatic:
   term: pancromático
-  def: "Sensível a todas as cores visíveis, inclusive o vermelho, então uma cópia em preto e branco mostra tons próximos de como o olho os vê."
+  def: "Sensível a todas as cores visíveis, inclusive o vermelho. Assim, uma cópia em preto e branco mostra tons parecidos com os que o olho vê."
 reversal-film:
   term: filme reversível
-  def: "Filme revelado para dar uma imagem positiva no próprio filme, como um slide, em vez de um negativo para copiar."
+  def: "Filme revelado para dar uma imagem positiva no próprio filme, como um slide, em vez de um negativo para fazer cópias."
 colour-temperature:
   term: temperatura de cor
-  def: "A cor da luz descrita como a temperatura de um corpo incandescente, em kelvin: a luz de vela tem cerca de 1.900 K, a luz do dia cerca de 5.500 K, e a sombra é mais azulada ainda."
+  def: "A cor da luz descrita como a temperatura de um corpo incandescente, em kelvin: a luz de vela tem cerca de 1900 K, a luz do dia cerca de 5500 K, e a sombra é ainda mais azulada."
 white-balance:
   term: balanço de branco
-  def: "A correção da cor da luz para que as coisas brancas pareçam brancas. As câmeras digitais fazem isso no processamento; o filme exigia filtros ou outro filme."
+  def: "A correção da cor da luz para que as coisas brancas pareçam brancas. As câmeras digitais fazem isso no processamento; o filme precisava de filtros ou de outro filme."
 raw:
   term: arquivo raw
-  def: "As leituras do sensor salvas quase intactas, antes da demosaicização, do balanço de branco e da compressão, para serem processadas depois com mais margem."
+  def: "As leituras do sensor salvas quase intactas, antes do demosaicing, do balanço de branco e da compressão, para serem processadas depois com mais margem."
 demosaicing:
-  term: demosaicização
-  def: "Calcular uma cor completa para cada pixel a partir de um sensor cujos pixels veem, cada um, só vermelho, verde ou azul através de uma matriz de filtros de cor."
+  term: demosaicing (interpolação de cores)
+  def: "Calcular uma cor completa para cada pixel de um sensor em que cada pixel só vê vermelho, verde ou azul, através de uma matriz de filtros de cor."
 noise:
   term: ruído
-  def: "Pontinhos aleatórios numa imagem digital. A maior parte vem da chegada irregular dos fótons (ruído de disparo), por isso é pior onde cai pouca luz."
+  def: "Pontinhos aleatórios numa imagem digital. A maior parte vem da chegada irregular dos fótons (o ruído de fótons), por isso é pior onde cai pouca luz."
 megapixel:
   term: megapixel
-  def: "Um milhão de pixels. A contagem de megapixels de um sensor mede quantos pontos ele amostra, não quão nítidas ou boas são as fotos."
+  def: "Um milhão de pixels. O número de megapixels de um sensor mede quantos pontos ele registra, e não se as fotos são nítidas ou boas."
 pentaprism:
   term: pentaprisma
-  def: "Um prisma de vidro de cinco faces acima da tela de foco de uma SLR, que endireita a imagem e a desinverte para a visão na altura do olho."
+  def: "Um prisma de vidro de cinco faces sobre a tela de foco de uma SLR. Ele deixa a imagem de pé e do lado certo, para você olhar pelo visor na altura do olho."
 lens-mount:
-  term: encaixe de objetiva
-  def: "O acoplamento que une objetivas intercambiáveis ao corpo da câmera. O encaixe de um fabricante costuma sobreviver a muitas gerações de câmeras."
+  term: encaixe de lente
+  def: "A peça que prende as lentes intercambiáveis ao corpo da câmera. O encaixe de um fabricante muitas vezes dura muitas gerações de câmeras."
 zoom-lens:
-  term: objetiva zoom
-  def: "Uma objetiva cuja distância focal pode mudar sem a imagem sair de foco, movendo grupos de elementos dentro dela."
+  term: lente zoom
+  def: "Uma lente que muda de distância focal sem a imagem sair de foco, movendo grupos de elementos dentro dela."
 aberration:
   term: aberração
-  def: "Qualquer forma de uma objetiva falhar em levar a luz a um ponto perfeito: desfoque nas bordas, franjas coloridas, linhas curvas ou distorcidas. Projetar objetivas é a arte de cancelá-las."
+  def: "Qualquer defeito que impede uma lente de levar a luz a um ponto perfeito: borrão nas bordas, franjas coloridas, linhas curvas ou distorcidas. Projetar lentes é a arte de cancelar esses defeitos."
 diffraction:
   term: difração
-  def: "O espalhamento da luz quando ela passa por uma borda. Limita a nitidez em aberturas muito pequenas e o quão fina pode ser uma imagem de orifício."
+  def: "O espalhamento da luz quando ela passa por uma borda. Ela limita a nitidez em aberturas muito pequenas e o nível de detalhe de uma imagem pinhole."
 reciprocity-failure:
   term: falha de reciprocidade
-  def: "A perda de sensibilidade do filme em exposições muito longas ou muito curtas, de modo que cortar a luz pela metade e dobrar o tempo já não dá o mesmo resultado."
+  def: "A perda de sensibilidade do filme em exposições muito longas ou muito curtas. Nesses casos, cortar a luz pela metade e dobrar o tempo já não dá o mesmo resultado."
 contact-print:
   term: cópia por contato
-  def: "Uma cópia feita pondo o negativo diretamente sobre o papel, então a cópia tem exatamente o tamanho do negativo."
+  def: "Uma cópia feita com o negativo apoiado direto sobre o papel, por isso a cópia tem exatamente o tamanho do negativo."
 enlarger:
   term: ampliador
-  def: "Um projetor que lança a imagem de um negativo sobre o papel num tamanho maior. Permitiu tirar cópias grandes de negativos pequenos."
+  def: "Um projetor que joga a imagem de um negativo sobre o papel num tamanho maior. Com ele, negativos pequenos podiam dar cópias grandes."

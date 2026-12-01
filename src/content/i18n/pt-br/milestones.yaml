@@ -10,32 +10,32 @@ world-photography-day:
 cornelius:
   label: "O autorretrato de Robert Cornelius"
   when: "Fim de 1839"
-  note: "Na Filadélfia, Cornelius sentou-se diante da própria câmera por vários minutos. É o autorretrato fotográfico mais antigo que sobreviveu, e um dos primeiros retratos americanos."
+  note: "Na Filadélfia, Cornelius se sentou diante da própria câmera por vários minutos. É o autorretrato fotográfico mais antigo que sobreviveu, e um dos primeiros retratos americanos."
   imageAlt: "Um rapaz pálido, um pouco desfocado, de cabelo desgrenhado e braços cruzados, olhando para além da câmera."
 drowned-man:
   label: "O Autorretrato como afogado, de Bayard"
   when: "18 de outubro de 1840"
-  note: "Hippolyte Bayard, que tinha seu próprio processo em papel, encenou o próprio suicídio em protesto porque a França homenageara Daguerre e o ignorara. Costuma ser chamada de a primeira fotografia encenada."
+  note: "Hippolyte Bayard, que tinha seu próprio processo em papel, encenou o próprio suicídio, em protesto porque a França tinha homenageado Daguerre e ignorado Bayard. Muitas vezes é chamada de a primeira fotografia encenada."
   imageAlt: "Um homem sem camisa recostado numa parede, de olhos fechados e mãos cruzadas, com um chapéu de palha ao lado."
 atkins:
   label: "O livro de algas em cianotipia de Anna Atkins"
   when: "1843"
-  note: "Atkins dispôs algas britânicas sobre papel de cianotipia para criar Photographs of British Algae: Cyanotype Impressions, publicado em partes a partir de 1843. Costuma ser chamado de o primeiro livro ilustrado com fotografias."
+  note: "Atkins pôs algas britânicas sobre papel de cianotipia para criar Photographs of British Algae: Cyanotype Impressions, publicado em partes a partir de 1843. Costuma ser chamado de o primeiro livro ilustrado com fotografias."
   imageAlt: "A silhueta branca e ramificada de uma alga sobre papel azul-da-prússia intenso, com um nome em latim escrito à mão embaixo."
 pencil-of-nature:
   label: "The Pencil of Nature"
   when: "1844–46"
-  note: "Talbot publicou seus calótipos em seis partes, com um texto explicativo: o primeiro livro ilustrado com fotografias vendido comercialmente, e uma das primeiras defesas do que a fotografia podia fazer."
+  note: "Talbot publicou os seus calótipos em seis partes, com um texto explicativo. Foi o primeiro livro ilustrado com fotografias vendido no comércio e uma das primeiras defesas do que a fotografia podia fazer."
   imageAlt: "Uma vassoura encostada na porta aberta de um prédio de pedra, com uma lanterna pendurada na parede ao lado."
 fenton-crimea:
   label: "Fenton fotografa a Guerra da Crimeia"
   when: "1855"
-  note: "Roger Fenton passou meses na Crimeia com uma carroça-laboratório puxada a cavalo. As lentas chapas úmidas não permitiam ação, mas The Valley of the Shadow of Death (O vale da sombra da morte), uma estrada coberta de balas de canhão, virou uma das primeiras fotografias de guerra famosas."
+  note: "Roger Fenton passou meses na Crimeia com uma carroça-laboratório puxada a cavalo. As chapas úmidas eram lentas demais para fotografar ação, mas The Valley of the Shadow of Death (O vale da sombra da morte), uma estrada coberta de balas de canhão, virou uma das primeiras fotografias de guerra famosas."
   imageAlt: "Uma estrada num vale árido, coberta de balas de canhão, entre encostas cinzentas e nuas."
 nadar-aerial:
   label: "As fotografias de Nadar a partir de um balão"
   when: "1858"
-  note: "O fotógrafo parisiense Nadar fez as primeiras fotografias aéreas de um balão cativo sobre Petit-Bicêtre. Nenhuma sobreviveu; a fotografia aérea mais antiga que restou é a vista de Boston de James Wallace Black, de 1860."
+  note: "O fotógrafo parisiense Nadar fez as primeiras fotografias aéreas de um balão preso por cabos sobre Petit-Bicêtre. Nenhuma sobreviveu; a fotografia aérea mais antiga que restou é a vista de Boston de James Wallace Black, de 1860."
   imageAlt: "Telhados, torres de igreja e ruas de Boston vistos do alto, em tons de marrom."
 muybridge:
   label: "The Horse in Motion (O cavalo em movimento)"
@@ -45,12 +45,12 @@ muybridge:
 shantytown:
   label: "A Scene in Shantytown: a primeira meia-tinta num jornal"
   when: "4 de março de 1880"
-  note: "O New York Daily Graphic imprimiu uma fotografia de barracos em Manhattan como meia-tinta, com uma retícula grosseira. Ainda levou duas décadas para a meia-tinta se tornar comum nos jornais."
+  note: "O New York Daily Graphic imprimiu uma fotografia de barracos em Manhattan como meia-tinta, com uma retícula grosseira. Ainda levou mais duas décadas para a meia-tinta virar algo comum nos jornais."
   imageAlt: "Barracos de madeira numa encosta rochosa com prédios de apartamentos atrás, impressos como uma meia-tinta grosseira num jornal."
 riis:
   label: "How the Other Half Lives (Como vive a outra metade)"
   when: "1890"
-  note: "Jacob Riis usou pó de magnésio para fotografar os cortiços de Nova York à noite e publicou as imagens em livro. Ajudou a provocar a reforma habitacional e é uma obra fundadora da fotografia documental."
+  note: "Jacob Riis usou pó de magnésio para fotografar os cortiços de Nova York à noite e publicou as imagens em livro. O livro ajudou a trazer uma reforma das moradias e é uma obra fundadora da fotografia documental."
   imageAlt: "Homens de chapéu-coco e boné num beco estreito de cortiço, cheio de escadas de madeira e roupa estendida."
 life-magazine:
   label: "O primeiro número da LIFE"
@@ -59,7 +59,7 @@ life-magazine:
 earth-from-space:
   label: "A primeira fotografia da Terra vista do espaço"
   when: "24 de outubro de 1946"
-  note: "Uma câmera de cinema 35mm num foguete V-2 capturado, lançado de White Sands, no Novo México, filmou a Terra a cerca de 105 km de altura. O filme sobreviveu num estojo de aço quando o foguete caiu."
+  note: "Uma câmera de cinema 35mm num foguete V-2 capturado, lançado de White Sands, no Novo México, filmou a Terra a cerca de 105 km de altura. O filme sobreviveu à queda do foguete dentro de um estojo de aço."
   imageAlt: "Uma vista granulada em preto e branco da Terra curva, com nuvens, vista do alto contra um céu negro."
 earthrise:
   label: "Earthrise (Nascer da Terra)"
@@ -74,12 +74,12 @@ apollo-11:
 instagram:
   label: "O lançamento do Instagram"
   when: "6 de outubro de 2010"
-  note: "Um aplicativo gratuito de iPhone para fotos quadradas com filtros ganhou um milhão de usuários em dois meses. Fez do compartilhamento a principal forma de muita gente usar fotografias."
+  note: "Um aplicativo gratuito de iPhone para fotos quadradas com filtros ganhou um milhão de usuários em dois meses. Para muita gente, compartilhar virou o principal jeito de usar fotos."
 kodak-bankruptcy:
   label: "A Kodak pede recuperação judicial"
   when: "19 de janeiro de 2012"
-  note: "A empresa que construiu a primeira câmera digital, em 1975, pediu proteção pelo Chapter 11 depois do colapso das vendas de filme. Saiu dele em 2013 como uma empresa muito menor."
+  note: "A empresa que construiu a primeira câmera digital, em 1975, pediu recuperação judicial (Chapter 11) depois que as vendas de filme despencaram. Saiu dele em 2013 como uma empresa muito menor."
 ai-image-debate:
   label: "Uma imagem de IA ganha um prêmio de fotografia"
   when: "Abril de 2023"
-  note: "Boris Eldagsen revelou que sua obra premiada no Sony World Photography Awards fora feita com IA, e recusou o prêmio para abrir um debate sobre o que conta como fotografia."
+  note: "Boris Eldagsen contou que a sua obra premiada no Sony World Photography Awards tinha sido feita com IA e recusou o prêmio para abrir um debate sobre o que conta como fotografia."
