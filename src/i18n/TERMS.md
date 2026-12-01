@@ -40,7 +40,7 @@ Formatting:
 |---|---|
 | camera | câmera |
 | camera obscura | câmara escura (*camera obscura* on first mention) |
-| pinhole | pinhole (câmera pinhole); "o furo" for the hole itself |
+| pinhole | pinhole (câmera pinhole); "o furo" for the hole itself, never "orifício" |
 | darkroom | laboratório (fotográfico) |
 | lens (optical element) | lente |
 | lens (on a camera) | lente (objetiva only where the whole lens must be told apart from one glass element) |
@@ -92,6 +92,11 @@ Formatting:
 | image stabilisation | estabilização de imagem |
 | fast lens / fast film | lente luminosa / filme sensível (mais rápido) |
 | autofocus | autofoco |
+| digital back | back digital (backs digitais) |
+| shot noise | ruído de fótons |
+| tethered shooting | fotografar com a câmera ligada ao computador (tethered) |
+| bankruptcy, administration, Chapter 11 | recuperação judicial (Chapter 11 where the English names it) |
+| merged with X to form Y | "Em 2003, a fusão com a X criou a Y" (not "fundiu-se") |
 | entry / entries | verbete / verbetes |
 | maker | fabricante |
 | landmark | marco |
