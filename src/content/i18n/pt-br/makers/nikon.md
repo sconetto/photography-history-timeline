@@ -44,7 +44,7 @@ As câmeras são só uma parte da história da Nikon. Os seus microscópios, ins
 Nas câmeras, os seus melhores anos foram as passagens de uma tecnologia para a seguinte:
 
 - **Da telemétrica para a SLR**, com a F.
-- **Do filme para o digital**, com a [[nikon-d1|D1]], de 1999. As câmeras digitais profissionais anteriores, como a [[kodak-dcs|série DCS da Kodak]], eram corpos de filme com traseiras digitais. Uma equipe de umas dez pessoas projetou a D1 do zero. Ela tinha um sensor de 2,7 [[g:megapixel|megapixels]] do tamanho [[aps-c|APS-C]] e custava muito menos que as SLRs digitais profissionais anteriores, e os jornais compraram a câmera em grande quantidade.
+- **Do filme para o digital**, com a [[nikon-d1|D1]], de 1999. As câmeras digitais profissionais anteriores, como a [[kodak-dcs|série DCS da Kodak]], eram corpos de filme com backs digitais. Uma equipe de umas dez pessoas projetou a D1 do zero. Ela tinha um sensor de 2,7 [[g:megapixel|megapixels]] do tamanho [[aps-c|APS-C]] e custava muito menos que as SLRs digitais profissionais anteriores, e os jornais compraram a câmera em grande quantidade.
 - **Debaixo d'água**, com a Nikonos (1963). Ela foi desenvolvida a partir da Calypso, uma câmera francesa feita para os mergulhadores de Jacques Cousteau.
 
 A D3, de 2007, foi a primeira SLR digital [[full-frame-digital|full frame]] da Nikon. As suas imagens limpas em [[g:iso|ISO]] alto mudaram o que os fotógrafos de esporte e de notícias conseguiam fotografar com a luz que havia no lugar.

@@ -41,6 +41,6 @@ A Mamiya raramente foi um nome conhecido do grande público, e as suas câmeras 
 
 ## Hoje
 
-A queda do filme atingiu em cheio o médio formato. Em setembro de 2006, a Mamiya-OP saiu do negócio óptico, e a linha de câmeras passou para uma empresa nova, a Mamiya Digital Imaging. Ela fazia traseiras digitais e câmeras digitais de médio formato e, em março de 2009, a dinamarquesa [[m:phase-one|Phase One]], fabricante de traseiras digitais, fez um grande investimento nela: ficou com 45% e com o comando da pesquisa, do marketing e da distribuição. Em dezembro de 2015, a Phase One comprou o negócio inteiro, junto com o projeto de câmeras, obturadores e lentes da Mamiya, e criou a Phase One Japan.
+A queda do filme atingiu em cheio o médio formato. Em setembro de 2006, a Mamiya-OP saiu do negócio óptico, e a linha de câmeras passou para uma empresa nova, a Mamiya Digital Imaging. Ela fazia backs digitais e câmeras digitais de médio formato e, em março de 2009, a dinamarquesa [[m:phase-one|Phase One]], fabricante de backs digitais, fez um grande investimento nela: ficou com 45% e com o comando da pesquisa, do marketing e da distribuição. Em dezembro de 2015, a Phase One comprou o negócio inteiro, junto com o projeto de câmeras, obturadores e lentes da Mamiya, e criou a Phase One Japan.
 
 As antigas fábricas de câmeras da Mamiya hoje trabalham para a Phase One. A Mamiya-OP, a antiga controladora, ainda existe e faz eletrônicos e material esportivo.
