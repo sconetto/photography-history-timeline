@@ -13,7 +13,7 @@ refs:
   - ["Imaging Resource (2018): Phase One announces IQ4 camera system", "https://www.imaging-resource.com/news/phase-one-announces-iq4-camera-system/"]
   - ["Imaging Resource (2012): Mamiya and Leaf brands combined", "https://www.imaging-resource.com/news/mamiya-leaf-brands-combined/"]
   - ["Camera-wiki: Phase One", "https://camera-wiki.org/wiki/Phase_One"]
-  - ["Axcel: Phase One", "https://axcel.dk/company/phase-one/"]
+  - ["Axcel: Phase One", "https://axcel.com/company/phase-one/"]
 highlights:
   - id: studiokit
     name: StudioKit scanning back

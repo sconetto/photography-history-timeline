@@ -5,7 +5,8 @@
  * A translation's `wiki:` names an article on that language's Wikipedia (src/content/i18n/pt-br/… → pt.wikipedia.org).
  * Wiki articles (Wikipedia, camera-wiki.org, ETHW) are checked in batches through their MediaWiki API (one request
  * per 50 titles): fetching each page trips Wikipedia's rate limit, and the other two challenge scripts on their pages.
- * Pages behind a bot firewall (Cloudflare, AWS WAF) that refuses scripts are listed to verify by hand, not failed.
+ * Pages behind a bot firewall (Cloudflare, AWS WAF) that refuses scripts are listed to verify by hand, not failed,
+ * and so is a page refused with HTTP 403 by a site that refuses its home page too (it is blocking the checker).
  * Links that fail are checked once more after a pause; only those that fail twice fail the run. A site that cannot be
  * reached at all, even then, is an outage there, not a broken link, and is listed to verify later.
  */
@@ -153,6 +154,29 @@ async function firewall(res: Response): Promise<string | null> {
   return null;
 }
 
+/** Each site's answer for its home page, asked once per pass. */
+const homes = new Map<string, Promise<number>>();
+/**
+ * Whether a site that refused a page (HTTP 403) refuses its home page too. Then it is refusing this client, not that
+ * page: GitHub's runners share cloud IP ranges that some sites block, and which sites do changes from run to run
+ * (Kodak, Zeiss, Panasonic and Phase One have each refused a run that a home connection loads).
+ * A page that is refused while its home page loads still fails.
+ */
+async function refusesClient(page: URL): Promise<boolean> {
+  let status = homes.get(page.origin);
+  if (!status) {
+    status = get(`${page.origin}/`).then(
+      async (r) => {
+        await r.body?.cancel();
+        return r.status;
+      },
+      () => 0, // unreachable: not evidence of a block
+    );
+    homes.set(page.origin, status);
+  }
+  return (await status) === 403;
+}
+
 /**
  * Whether `to` is a page above `from` on the same site: its home page or a section that contains it. Many sites send a
  * page that has gone there instead of answering 404 (Imaging Resource sends a missing article to /news/).
@@ -184,7 +208,16 @@ async function check(url: string): Promise<Result> {
         return { url, ok: true, manual: true, note: 'site down for maintenance (HTTP 503); verify later' };
       }
     }
-    if (!res.ok) return { url, ok: false, note: `HTTP ${res.status}` };
+    if (res.status === 403) {
+      if (!res.bodyUsed) await res.body?.cancel();
+      if (await refusesClient(new URL(url))) {
+        return { url, ok: true, manual: true, note: 'site refuses this client (HTTP 403 on its home page too); verify by hand' };
+      }
+    }
+    if (!res.ok) {
+      const server = res.headers.get('server');
+      return { url, ok: false, note: `HTTP ${res.status}${server ? ` (server: ${server})` : ''}` };
+    }
     if (res.redirected && above(new URL(res.url), new URL(url))) {
       await res.body?.cancel();
       return { url, ok: false, note: `redirects to ${res.url}, a page above it: the page has probably gone` };
@@ -234,6 +267,7 @@ const retry = results.filter((r) => !r.ok || r.unreachable).map((r) => r.url);
 if (retry.length) {
   console.log(`\n${retry.length} failed or unreachable; checking them again in ${PAUSE / 1000} s.\n`);
   await new Promise((r) => setTimeout(r, PAUSE));
+  homes.clear();
   for (const r of await checkAll(retry)) results[results.findIndex((x) => x.url === r.url)] = r;
 }
 
