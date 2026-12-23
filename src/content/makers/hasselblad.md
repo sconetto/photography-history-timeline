@@ -14,6 +14,13 @@ refs:
   - ["Hasselblad: the XPan", "https://www.hasselblad.com/about/history/xpan/"]
   - ["Hasselblad Foundation: the Hasselblad camera", "https://www.hasselbladfoundation.org/en/history/the-hasselblad-camera/"]
   - ["Store norske leksikon: Hasselblad", "https://snl.no/Hasselblad"]
+logo:
+  src: ../../assets/img/makers/hasselblad-logo.svg
+  alt: "The Hasselblad wordmark in widely spaced, slanted dark-blue capitals"
+  credit: "Victor Hasselblad AB"
+  license: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Hasselblad_Logo.svg"
+  era: "2000s–today"
 highlights:
   - id: hk7
     name: Ross HK-7

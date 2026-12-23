@@ -1,5 +1,6 @@
 ---
 fate: "Ainda existe como fabricante estatal russa de óptica, hoje sobretudo militar. Parou de fazer câmeras de filme em 2005; o nome Zenit voltou em 2018, na Zenit M, baseada numa Leica."
+logoAlt: "O logotipo da Zenit: o contorno azul de um prisma de câmera sobre a palavra ЗЕНИТ, em maiúsculas do alfabeto cirílico"
 highlights:
   moskva:
     note: "A primeira câmera da KMZ: uma câmera dobrável para filme em rolo, baseada num projeto da Zeiss Ikon de antes da guerra. Cinco versões vieram na década seguinte, da Moskva-1 à Moskva-5."

@@ -11,6 +11,13 @@ refs:
   - ["Photography Blog (2016): DJI Mavic Pro", "https://www.photographyblog.com/news/dji_mavic_pro"]
   - ["Australian Photography (2018): DJI unveils the Mavic 2 Pro and Mavic 2 Zoom", "https://www.australianphotography.com/gear/dji-unveils-the-mavic-2-pro-and-mavic-2-zoom-drones"]
   - ["Engadget (2025): US bans new foreign-made drones and components", "https://www.engadget.com/big-tech/us-bans-new-foreign-made-drones-and-components-053201854.html"]
+logo:
+  src: ../../assets/img/makers/dji-logo.svg
+  alt: "The DJI wordmark in slanted blue lowercase letters"
+  credit: "DJI"
+  license: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:DJI_Innovations_logo.svg"
+  era: "2010s"
 highlights:
   - id: phantom
     name: DJI Phantom

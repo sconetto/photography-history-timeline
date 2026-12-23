@@ -12,6 +12,13 @@ refs:
   - ["Kosmo Foto: Zenit-E review", "https://kosmofoto.com/2018/12/zenit-e-russian-camera-review/"]
   - ["Camera-wiki: Horizont", "https://camera-wiki.org/wiki/Horizont"]
   - ["Macfilos (2018): Zenit and Leica present the Zenit M", "https://www.macfilos.com/2018/09/26/2018-9-26-zenit-announces-rangefinder-digital-with-m-mount-and-f10-lens/"]
+logo:
+  src: ../../assets/img/makers/kmz-logo.svg
+  alt: "The Zenit logo: a blue outline of a camera prism above the word ЗЕНИТ in Cyrillic capitals"
+  credit: "KMZ (Krasnogorsk Mechanical Plant)"
+  license: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:KMZ_logo.svg"
+  era: "today"
 highlights:
   - id: moskva
     name: Moskva

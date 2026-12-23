@@ -1,5 +1,6 @@
 ---
 fate: "Ativa. A DJI tem a maior parte das ações desde 2017."
+logoAlt: "O logotipo da Hasselblad em letras maiúsculas inclinadas, azul-escuras e bem espaçadas"
 linkNotes:
   dji: "Participação majoritária; a DJI investiu pela primeira vez em 2015"
 wiki: "Hasselblad"

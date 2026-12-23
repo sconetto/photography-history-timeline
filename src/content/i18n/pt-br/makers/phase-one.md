@@ -1,5 +1,6 @@
 ---
 fate: "Ativa: câmeras e backs de médio formato para fotografia, mapeamento aéreo e digitalização de acervos de museus. O Capture One virou uma empresa separada em 2019."
+logoAlt: "O logotipo da Phase One: PHASE em maiúsculas finas cinza e ONE em maiúsculas grossas azul-esverdeadas"
 wiki: "Phase_One"
 highlights:
   studiokit:

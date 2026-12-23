@@ -652,9 +652,10 @@ test.describe('maker stories', () => {
       if (r.area) areas[id] = r.area;
     }
     expect([...plates]).toEqual(['272x104']);
-    // square emblems sit at the height cap and wide wordmarks at the width cap, so allow a band, not one value
+    // square emblems sit at the height cap and wide wordmarks at the width cap, so allow a band, not one value;
+    // a taller-than-wide emblem (Apple's, about 4,200 px²) is the smallest, but it is solid and reads as heavy
     for (const [id, a] of Object.entries(areas)) {
-      expect(a, id).toBeGreaterThan(4500);
+      expect(a, id).toBeGreaterThan(4000);
       expect(a, id).toBeLessThan(9500);
     }
     await page.goto('/makers/');

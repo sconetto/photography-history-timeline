@@ -14,6 +14,13 @@ refs:
   - ["Imaging Resource (2012): Mamiya and Leaf brands combined", "https://www.imaging-resource.com/news/mamiya-leaf-brands-combined/"]
   - ["Camera-wiki: Phase One", "https://camera-wiki.org/wiki/Phase_One"]
   - ["Axcel: Phase One", "https://axcel.com/company/phase-one/"]
+logo:
+  src: ../../assets/img/makers/phase-one-logo.svg
+  alt: "The Phase One wordmark: PHASE in thin grey capitals and ONE in bold teal capitals"
+  credit: "Phase One"
+  license: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Phase_One_logo.svg"
+  era: "2010s"
 highlights:
   - id: studiokit
     name: StudioKit scanning back

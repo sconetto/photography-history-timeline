@@ -1,5 +1,6 @@
 ---
 fate: "Ativa: o iPhone está entre as câmeras mais usadas do mundo."
+logoAlt: "O logotipo da Apple: uma maçã preta com uma mordida do lado direito e uma folha em cima"
 wiki: "Apple"
 highlights:
   quicktake-100:

@@ -1,5 +1,6 @@
 ---
 fate: "Ativa. A maior fabricante de drones de consumo e dona da maior parte da Hasselblad. Desde dezembro de 2025, novos modelos de drones feitos fora dos Estados Unidos não podem ser aprovados para venda no país."
+logoAlt: "O logotipo da DJI em letras minúsculas azuis e inclinadas"
 wiki: "DJI"
 highlights:
   phantom:

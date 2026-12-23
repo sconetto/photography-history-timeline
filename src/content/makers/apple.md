@@ -11,6 +11,13 @@ refs:
   - ["Apple Newsroom (2016): Portrait mode on iPhone 7 Plus", "https://www.apple.com/newsroom/2016/10/portrait-mode-now-available-on-iphone-7-plus-with-ios-101/"]
   - ["Apple Newsroom (2019): iPhone 11 and Night mode", "https://www.apple.com/newsroom/2019/09/apple-introduces-dual-camera-iphone-11/"]
   - ["Apple Newsroom (2020): iPhone 12 Pro and Apple ProRAW", "https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/"]
+logo:
+  src: ../../assets/img/makers/apple-logo.svg
+  alt: "The Apple logo: a black apple with a bite out of its right side and a leaf on top"
+  credit: "Apple Inc. (design by Rob Janoff)"
+  license: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg"
+  era: "1998–today"
 highlights:
   - id: quicktake-100
     name: QuickTake 100
