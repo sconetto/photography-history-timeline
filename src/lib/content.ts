@@ -153,9 +153,11 @@ function localise(b: Base, lang: Lang) {
   const over = <R extends { id: string; data: object }>(list: R[], words: Map<string, unknown> | undefined) =>
     list.map((r) => { const w = words?.get(r.id) as object | undefined; return w ? { ...r, data: { ...r.data, ...w } } : r; }) as R[];
   const milestones = b.milestones.map((m) => {
-    const w = L('milestones')?.get(m.id) as { imageAlt?: string } | undefined;
+    const w = L('milestones')?.get(m.id) as { imageAlt?: string; imageCaption?: string } | undefined;
     const r = over([m], L('milestones'))[0];
-    return w?.imageAlt && r.data.image ? { ...r, data: { ...r.data, image: { ...r.data.image, alt: w.imageAlt } } } : r;
+    if (!r.data.image || !(w?.imageAlt || w?.imageCaption)) return r;
+    const image = { ...r.data.image, alt: w.imageAlt ?? r.data.image.alt, caption: w.imageCaption ?? r.data.image.caption };
+    return { ...r, data: { ...r.data, image } };
   });
   return {
     entries, makers, physics, milestones,
@@ -210,5 +212,12 @@ export async function untranslated(lang: Lang) {
   const missing: string[] = [];
   for (const k of ['entries', 'makers', 'physics'] as const) for (const r of b[k]) if (!b.tr[k].get(lang)?.has(r.id)) missing.push(`${k}/${r.id}`);
   for (const k of ['families', 'eras', 'milestones', 'formats', 'glossary', 'sources'] as const) for (const r of b[k]) if (!b.tr[k].get(lang)?.has(r.id)) missing.push(`${k}/${r.id}`);
+  // a landmark picture's alt text and caption are words too
+  for (const m of b.milestones) {
+    const w = b.tr.milestones.get(lang)?.get(m.id) as { imageAlt?: string; imageCaption?: string } | undefined;
+    if (!w || !m.data.image) continue;
+    if (!w.imageAlt) missing.push(`milestones/${m.id} image alt`);
+    if (m.data.image.caption && !w.imageCaption) missing.push(`milestones/${m.id} image caption`);
+  }
   return missing;
 }

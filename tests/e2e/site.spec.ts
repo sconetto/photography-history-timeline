@@ -485,8 +485,11 @@ test.describe('physics widgets', () => {
 test.describe('images and camera silhouettes', () => {
   test('landmarks show credited public-domain photographs', async ({ page }) => {
     await page.goto('/landmarks/');
-    const figs = page.locator('.lm figure');
-    expect(await figs.count()).toBeGreaterThanOrEqual(13);
+    // every landmark has a picture, so the gallery looks the same all the way down
+    await expect(page.locator('.lm li:not(:has(figure))')).toHaveCount(0);
+    expect(await page.locator('.lm figure').count()).toBe(await page.locator('.lm li').count());
+    // a stand-in picture says what it shows
+    await expect(page.locator('#life-magazine .cap')).toContainText('Fort Peck Dam');
     const first = page.locator('#boulevard-du-temple figure');
     await expect(first.locator('img')).toHaveAttribute('alt', /boulevard/i);
     await expect(first.locator('figcaption')).toContainText('Public domain');

@@ -126,7 +126,8 @@ const milestones = defineCollection({
       when: z.string(),
       note: z.string(),
       entry: reference('entries').optional(),
-      image: imageSchema(image).optional(),
+      // caption: what the picture shows, when it stands in for the event (a place or a logo rather than the moment)
+      image: imageSchema(image).extend({ caption: z.string().min(10).max(140).optional() }).optional(),
       refs: z.array(link).default([]),
     }),
 });
@@ -196,7 +197,7 @@ const byId = <T extends z.ZodTypeAny>(item: T) => z.record(z.string(), item);
 const trData = (name: string, item: z.ZodTypeAny) => defineCollection({ loader: glob({ pattern: `*/${name}.yaml`, base: I18N }), schema: byId(item) });
 const trFamilies = trData('families', z.object({ name: z.string(), short: z.string(), blurb: z.string() }));
 const trEras = trData('eras', z.object({ name: z.string(), short: z.string() }));
-const trMilestones = trData('milestones', z.object({ label: z.string(), when: z.string(), note: z.string(), imageAlt: z.string().optional() }));
+const trMilestones = trData('milestones', z.object({ label: z.string(), when: z.string(), note: z.string(), imageAlt: z.string().optional(), imageCaption: z.string().max(140).optional() }));
 const trFormats = trData('formats', z.object({ name: z.string().optional(), note: z.string() }));
 const trGlossary = trData('glossary', z.object({ term: z.string(), def: z.string() }));
 const trSources = trData('sources', z.object({ label: z.string().optional(), note: z.string().optional() }));

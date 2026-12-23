@@ -16,6 +16,13 @@ world-photography-day:
   when: "19 August 1839"
   note: "The French state bought Daguerre's process and published its details at a joint meeting of the Academies of Science and Fine Arts. The date is now kept as World Photography Day."
   entry: daguerreotype
+  image:
+    src: ../assets/img/daguerre-manual-1839.jpg
+    alt: "Two facing pages of an 1839 booklet: a lithographed portrait of Daguerre with his signature on the left, and the title page of his manual on the right."
+    caption: "Daguerre's manual of the process, published in Paris in 1839."
+    credit: "Louis Daguerre, Historique et description des procédés du daguerréotype, 1839"
+    license: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Daguerre_Manual,_1839_-_title_pages.jpg
 cornelius:
   year: 1839.8
   label: "Robert Cornelius's self-portrait"
@@ -55,6 +62,13 @@ kodak-bankruptcy:
   label: "Kodak files for bankruptcy"
   when: "19 January 2012"
   note: "The company that built the first digital camera in 1975 filed for Chapter 11 protection after film sales collapsed. It emerged in 2013 as a much smaller firm."
+  image:
+    src: ../assets/img/kodak-state-street.jpg
+    alt: "A black-and-white street view of large brick factory buildings and an office block with arched windows, with a horse and cart and streetcar tracks in front."
+    caption: "Kodak's factory and main office on State Street, Rochester, around 1900–1910."
+    credit: "Detroit Publishing Co., c. 1900–10. Library of Congress"
+    license: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg
 
 drowned-man:
   year: 1840.8
@@ -145,6 +159,13 @@ life-magazine:
   when: "23 November 1936"
   note: "Henry Luce relaunched LIFE as a weekly picture magazine, with Margaret Bourke-White's photograph of the Fort Peck Dam on the cover. Picture magazines defined photojournalism for decades."
   entry: format-135
+  image:
+    src: ../assets/img/fort-peck-dam-1936.jpg
+    alt: "An aerial view of a wide, bare river valley, with a long row of concrete spillway gates under construction and a work camp beside them."
+    caption: "Fort Peck Dam's spillway under construction in September 1936, the subject of LIFE's first cover."
+    credit: "U.S. Army Corps of Engineers, 11 September 1936"
+    license: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Fort_Peck_Dam_-_USACE-p15141coll5-18867.jpeg
 earth-from-space:
   year: 1946.8
   label: "The first photograph of Earth from space"
@@ -175,9 +196,23 @@ instagram:
   when: "6 October 2010"
   note: "A free iPhone app for square photos with filters gained a million users in two months. It made sharing photographs the main way many people use them."
   entry: online-sharing
+  image:
+    src: ../assets/img/instagram-wordmark.png
+    alt: "The word Instagram in black brush-script lettering on a pale card."
+    caption: "Instagram's wordmark, used from its launch until 2013."
+    credit: "Instagram, 2010. A trademark of Meta Platforms"
+    license: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Instagram_wordmark.svg
 ai-image-debate:
   year: 2023.3
-  label: "An AI image wins a photography prize"
-  when: "April 2023"
-  note: "Boris Eldagsen revealed that his prize-winning entry to the Sony World Photography Awards was made with AI, and declined the prize to start a debate on what counts as a photograph."
+  label: "AI images win art and photography prizes"
+  when: "2022–2023"
+  note: "In 2022 Jason Allen's Théâtre D'opéra Spatial, made with Midjourney, won a digital-art prize at the Colorado State Fair. In April 2023 Boris Eldagsen revealed that his Sony World Photography Awards winner was made with AI, and declined the prize to start a debate on what counts as a photograph. That September, the US Copyright Office refused to register the AI-made parts of Allen's image."
   entry: generative-ai
+  image:
+    src: ../assets/img/theatre-opera-spatial.jpg
+    alt: "A painterly scene of a grand hall: robed figures stand before a huge round window that opens onto a bright, misty landscape."
+    caption: "The raw Midjourney output behind Théâtre D'opéra Spatial, as shown in the Copyright Office's 2023 decision."
+    credit: "Midjourney, for Jason M. Allen, 2022. US Copyright Office Review Board"
+    license: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial_original_output.jpg

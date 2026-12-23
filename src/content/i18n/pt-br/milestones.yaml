@@ -7,6 +7,8 @@ world-photography-day:
   label: "O daguerreótipo é dado ao mundo"
   when: "19 de agosto de 1839"
   note: "O Estado francês comprou o processo de Daguerre e publicou os detalhes numa sessão conjunta das Academias de Ciências e de Belas-Artes. A data hoje é celebrada como o Dia Mundial da Fotografia."
+  imageAlt: "Duas páginas de um livreto de 1839: à esquerda, um retrato de Daguerre em litografia, com a assinatura dele; à direita, a folha de rosto do manual."
+  imageCaption: "O manual de Daguerre sobre o processo, publicado em Paris em 1839."
 cornelius:
   label: "O autorretrato de Robert Cornelius"
   when: "Fim de 1839"
@@ -56,6 +58,8 @@ life-magazine:
   label: "O primeiro número da LIFE"
   when: "23 de novembro de 1936"
   note: "Henry Luce relançou a LIFE como revista semanal de fotografias, com a foto da barragem de Fort Peck, de Margaret Bourke-White, na capa. As revistas ilustradas definiram o fotojornalismo por décadas."
+  imageAlt: "Vista aérea de um vale largo e sem vegetação, com uma longa fileira de comportas de concreto em construção e um acampamento de obra ao lado."
+  imageCaption: "O vertedouro da barragem de Fort Peck em obras, em setembro de 1936: o tema da primeira capa da LIFE."
 earth-from-space:
   label: "A primeira fotografia da Terra vista do espaço"
   when: "24 de outubro de 1946"
@@ -75,11 +79,17 @@ instagram:
   label: "O lançamento do Instagram"
   when: "6 de outubro de 2010"
   note: "Um aplicativo gratuito de iPhone para fotos quadradas com filtros ganhou um milhão de usuários em dois meses. Para muita gente, compartilhar virou o principal jeito de usar fotos."
+  imageAlt: "A palavra Instagram em letras pretas de pincel, sobre um cartão claro."
+  imageCaption: "O logotipo do Instagram, usado do lançamento até 2013."
 kodak-bankruptcy:
   label: "A Kodak pede recuperação judicial"
   when: "19 de janeiro de 2012"
   note: "A empresa que construiu a primeira câmera digital, em 1975, pediu recuperação judicial (Chapter 11) depois que as vendas de filme despencaram. Saiu dele em 2013 como uma empresa muito menor."
+  imageAlt: "Foto em preto e branco de uma rua com grandes prédios de tijolo de uma fábrica e um edifício de escritórios com janelas em arco; na frente, uma carroça e trilhos de bonde."
+  imageCaption: "A fábrica e a sede da Kodak na State Street, em Rochester, por volta de 1900–1910."
 ai-image-debate:
-  label: "Uma imagem de IA ganha um prêmio de fotografia"
-  when: "Abril de 2023"
-  note: "Boris Eldagsen contou que a sua obra premiada no Sony World Photography Awards tinha sido feita com IA e recusou o prêmio para abrir um debate sobre o que conta como fotografia."
+  label: "Imagens de IA ganham prêmios de arte e fotografia"
+  when: "2022–2023"
+  note: "Em 2022, a obra Théâtre D'opéra Spatial, que Jason Allen fez com o Midjourney, ganhou um prêmio de arte digital na Feira Estadual do Colorado. Em abril de 2023, Boris Eldagsen contou que a sua foto premiada no Sony World Photography Awards tinha sido feita com IA e recusou o prêmio para abrir um debate sobre o que conta como fotografia. Em setembro, o Escritório de Direitos Autorais dos EUA se recusou a registrar as partes da imagem de Allen feitas por IA."
+  imageAlt: "Uma cena com cara de pintura, num grande salão: figuras de manto diante de uma enorme janela redonda que se abre para uma paisagem clara e enevoada."
+  imageCaption: "A imagem original do Midjourney por trás de Théâtre D'opéra Spatial, como aparece na decisão que negou o registro."
