@@ -22,9 +22,18 @@ const PD = /^(public domain|pd\b|pd-|cc0)/i;
 async function api(params: Record<string, string>) {
   const u = new URL(API);
   for (const [k, v] of Object.entries({ format: 'json', formatversion: '2', ...params })) u.searchParams.set(k, v);
-  const r = await fetch(u, { headers: { 'User-Agent': UA } });
-  if (!r.ok) throw new Error(`${r.status} ${u}`);
-  return r.json() as Promise<any>;
+  // Commons answers 200 with an error body when search is overloaded or the client is rate-limited: wait and retry.
+  for (let i = 0; ; i++) {
+    const r = await fetch(u, { headers: { 'User-Agent': UA } });
+    if (!r.ok) throw new Error(`${r.status} ${u}`);
+    const j = (await r.json()) as any;
+    if (!j.error) return j;
+    if (i < 4 && /too-busy|ratelimited|maxlag/.test(j.error.code)) {
+      await new Promise((res) => setTimeout(res, 2000 * 2 ** i));
+      continue;
+    }
+    throw new Error(`Commons API: ${j.error.code}: ${j.error.info}`);
+  }
 }
 
 const strip = (html = '') => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, ' ').trim();
